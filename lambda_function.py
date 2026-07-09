@@ -1,3 +1,4 @@
+from urllib.parse import unquote_plus
 import json
 import boto3
 import uuid
@@ -74,7 +75,9 @@ def extract_skills(text):
 def lambda_handler(event, context):
     try:
         bucket = event["Records"][0]["s3"]["bucket"]["name"]
-        key = event["Records"][0]["s3"]["object"]["key"]
+        key = unquote_plus(
+            event["Records"][0]["s3"]["object"]["key"]
+        )
         print(f"Processing {bucket}/{key}")
         textract_response = textract.detect_document_text(
             Document={
